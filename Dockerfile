@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY server.py .
 COPY embroidery_model.onnx .
+COPY degloss_v2_small_fp16.onnx .
 
 EXPOSE 8080
 CMD ["python", "server.py"]
