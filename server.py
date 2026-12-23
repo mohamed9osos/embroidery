@@ -14,6 +14,9 @@ from fastapi import FastAPI, File, UploadFile, Form, HTTPException, Header
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, FileResponse
 
+from bg_remove_router import router as bg_remove_router
+from upscale_router import router as upscale_router
+
 # ───────────────────────── الإعدادات ─────────────────────────
 # 9.5 = جودة قريبة جداً من 12.0 مع وقت إجمالي ~6.5-8 ثواني
 # (لو عايز أعلى شوية جرّب 10.0، لو عايز أسرع شوية جرّب 8.5)
@@ -60,8 +63,19 @@ app.add_middleware(
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
-    expose_headers=["X-Process-Time", "X-Degloss-Stage", "X-Cache-Hit"],
+    expose_headers=[
+        "X-Process-Time",
+        "X-Degloss-Stage",
+        "X-Cache-Hit",
+        "X-Orig-Size",
+        "X-Out-Size",
+        "X-Out-Bytes",
+        "X-Used-Quality",
+    ],
 )
+
+app.include_router(bg_remove_router)
+app.include_router(upscale_router)
 
 sess_opts = ort.SessionOptions()
 sess_opts.enable_cpu_mem_arena = False
